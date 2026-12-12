@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Checkout · SWR Men's Wear</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial' font-weight='900' font-size='21' fill='white' text-anchor='middle'%3ESWR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('swr-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/swr.css">
+<style>
+main{padding:calc(var(--annH) + var(--navH) + 40px) 0 100px;min-height:80svh}
+h1.dsp{font-size:clamp(36px,5vw,76px);margin:12px 0 34px}
+.co{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+.box{background:#fff;padding:clamp(18px,2.4vw,30px);margin-bottom:14px}
+.box h2{display:flex;align-items:center;gap:12px;font:800 22px/1.1 var(--d);letter-spacing:-.03em;text-transform:uppercase;margin-bottom:18px}
+html[lang=ar] .box h2{font:800 20px/1.4 "Alexandria"}
+.box h2 i{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:#fff;font:700 13px/1 var(--b);font-style:normal}
+.box .inp{background:var(--paper)}
+.pay{display:grid;gap:8px}
+.pay label{display:flex;gap:14px;align-items:center;padding:16px;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;transition:box-shadow .2s}
+.pay label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+.pay input{accent-color:var(--ink);width:18px;height:18px}
+.pay span{display:block;font-size:13px;color:var(--mut)}
+.sum{position:sticky;top:calc(var(--annH) + var(--navH) + 20px)}
+.sum .line{grid-template-columns:60px 1fr auto}
+.sum .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.sum .row.t{font-size:20px;font-weight:700;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.sum .free{margin-top:10px}
+.done{text-align:center;max-width:620px;margin:0 auto;padding:30px 0}
+.done .tick{width:96px;height:96px;margin:0 auto 26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;animation:pop .7s var(--e)}
+.done .tick svg{width:44px;height:44px;stroke-dasharray:30;stroke-dashoffset:30;animation:draw .6s .35s var(--e) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h1{margin:0 0 16px}
+.done p{color:var(--mut)}
+.done .no{display:inline-block;margin:22px 0;padding:12px 18px;background:#fff;font-weight:700}
+.done .btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.demo{margin-top:26px;font-size:12px;color:var(--mut)}
+@media (max-width:900px){.co{grid-template-columns:1fr}.sum{position:relative;top:0;order:-1}}
+</style>
+</head>
+<body>
+<main><div class="wrap" id="app"></div></main>
+<footer data-foot></footer>
+<script src="assets/catalog.js"></script>
+<script src="assets/swr.js"></script>
+<script>
+(() => {
+  const { $, esc, t, tr, nm, cn, money, bidi, wa, I, chrome, toast, media, reveal, AR } = UI;
+  chrome('checkout');
+  const st = SWR.settings();
+  const AREAS = [['Beirut', 'بيروت'], ['Mount Lebanon', 'جبل لبنان'], ['North', 'الشمال'], ['Akkar', 'عكار'], ['Bekaa', 'البقاع'], ['Baalbek-Hermel', 'بعلبك الهرمل'], ['South', 'الجنوب'], ['Nabatieh', 'النبطية']];
+  const PAY = [['cod', 'Cash on delivery', 'كاش عند الاستلام', 'Pay the driver when it arrives.', 'بتدفع للشوفير لمّا توصل.'], ['transfer', 'Whish or OMT transfer', 'تحويل ويش أو OMT', 'We send you the details on WhatsApp.', 'منبعتلك التفاصيل عالواتساب.']];
+  const app = $('#app');
+  const fee = (area, sub) => (st.freeOver && sub >= st.freeOver) ? 0 : area === 'Beirut' ? st.fees.beirut : st.fees.outside;
+  function form() {
+    const lines = SWR.lines();
+    if (!lines.length) { app.innerHTML = `<div class="done"><h1 class="dsp" data-split>${tr('Empty', 'فاضية')}</h1><p>${t('empty')}.</p><div class="btns" style="margin-top:24px"><a class="btn" href="shop/index.html">${t('goShop')}${I.arrow}</a></div></div>`; reveal(); return; }
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem('swr-addr') || '{}'); } catch (e) {}
+    app.innerHTML = `<span class="k">${t('checkout')}</span><h1 class="dsp" data-split>${tr('Almost yours.', 'صارت إلك تقريباً.')}</h1>
+    <div class="co">
+      <div>
+        <div class="box rv"><h2><i>1</i>${tr('Who’s it for?', 'لمين الطلب؟')}</h2>
+          <div class="g2"><div class="fld"><label for="fN">${tr('Full name', 'الاسم الكامل')}</label><input class="inp" id="fN" autocomplete="name" value="${esc(saved.n || '')}"></div>
+          <div class="fld"><label for="fP">${tr('Phone (WhatsApp)', 'الرقم (واتساب)')}</label><input class="inp" id="fP" type="tel" inputmode="tel" autocomplete="tel" placeholder="70 123 456" dir="ltr" value="${esc(saved.p || '')}"></div></div></div>
+        <div class="box rv"><h2><i>2</i>${tr('Where do we deliver?', 'وين منوصّل؟')}</h2>
+          <div class="fld"><label for="fA">${tr('Area', 'المنطقة')}</label><select class="inp" id="fA">${AREAS.map(a => `<option value="${a[0]}" ${a[0] === (saved.a || 'Beirut') ? 'selected' : ''}>${tr(a[0], a[1])}</option>`).join('')}</select></div>
+          <div class="fld"><label for="fD">${tr('Address', 'العنوان')}</label><input class="inp" id="fD" autocomplete="street-address" placeholder="${tr('Town, street, building, floor', 'الضيعة، الشارع، البناية، الطابق')}" value="${esc(saved.d || '')}"></div>
+          <div class="fld"><label for="fO">${tr('Note (optional)', 'ملاحظة (اختياري)')}</label><input class="inp" id="fO" placeholder="${tr('Best time to call, landmark…', 'أحسن وقت للاتصال، علامة قريبة…')}"></div></div>
+        <div class="box rv"><h2><i>3</i>${tr('How do you pay?', 'كيف بدّك تدفع؟')}</h2><div class="pay">
+          ${PAY.map((o, k) => `<label><input type="radio" name="pay" value="${o[0]}" ${k ? '' : 'checked'}><div>${tr(o[1], o[2])}<span>${tr(o[3], o[4])}</span></div></label>`).join('')}</div></div>
+      </div>
+      <aside class="box sum rv"><h2>${tr('Your order', 'طلبك')}</h2>
+        ${lines.map(l => `<div class="line"><span class="th">${media(l.p, l.col, 0)}</span><div><div class="t">${esc(nm(l.p))}</div><div class="m">${esc(cn(l.col))} · ${bidi(esc(l.size))} · ×${l.qty}</div></div><div class="pr">${money(l.price * l.qty)}</div></div>`).join('')}
+        <div style="margin-top:12px"><div class="row"><span>${t('subtotal')}</span><span id="sSub"></span></div><div class="row"><span>${tr('Delivery', 'التوصيل')}</span><span id="sFee"></span></div><div class="row t"><span>${tr('Total', 'المجموع الكلّي')}</span><span id="sTot"></span></div><div class="free" id="sFree"></div></div>
+        <button type="button" class="btn full mag" id="place" style="margin-top:18px">${tr('Place order', 'اطلب')}${I.arrow}</button>
+        <p class="sm" style="text-align:center;margin-top:12px">${tr('We confirm every order on WhatsApp before it leaves the store.', 'منأكّد كل طلب عالواتساب قبل ما يطلع من المحل.')}</p>
+      </aside>
+    </div>`;
+    const upd = () => {
+      const sub = SWR.subtotal(), f = fee($('#fA').value, sub);
+      $('#sSub').innerHTML = money(sub); $('#sFee').innerHTML = f ? money(f) : tr('Free', 'مجاني'); $('#sTot').innerHTML = money(sub + f);
+      const left = st.freeOver - sub;
+      $('#sFree').innerHTML = st.freeOver ? `<span>${left > 0 ? tr(`Add ${SWR.money(left)} more for free delivery`, `زيد ${SWR.money(left)} وبيصير التوصيل مجاني`) : tr('Free delivery on this order', 'التوصيل مجاني على هالطلب')}</span><i style="--p:${Math.min(1, sub / st.freeOver)}"></i>` : '';
+    };
+    $('#fA').onchange = upd; upd(); $('#place').onclick = place; reveal(); UI.magnets();
+  }
+  function place() {
+    const n = $('#fN').value.trim(), ph = $('#fP').value.trim(), a = $('#fA').value, d = $('#fD').value.trim();
+    let bad = false;
+    [['#fN', n.length > 1], ['#fP', ph.replace(/\D/g, '').length >= 7], ['#fD', d.length > 3]].forEach(([s, ok]) => { $(s).classList.toggle('err', !ok); if (!ok) bad = true; });
+    if (bad) { toast(tr('Fill in the missing details', 'كمّل المعلومات الناقصة')); const e = $('.err'); if (e) e.focus(); return; }
+    try { localStorage.setItem('swr-addr', JSON.stringify({ n, p: ph, a, d })); } catch (e) {}
+    const lines = SWR.lines(), sub = SWR.subtotal(), f = fee(a, sub), payV = document.querySelector('input[name=pay]:checked').value, pay = PAY.find(o => o[0] === payV);
+    const order = { no: 'SWR-' + String(Date.now()).slice(-5), at: new Date().toISOString(), status: 'new', lang: AR ? 'ar' : 'en',
+      customer: { name: n, phone: ph, area: a, address: d, note: $('#fO').value.trim() }, pay: pay[1],
+      items: lines.map(l => ({ id: l.id, name: l.p.name, color: l.col.name, size: l.size, qty: l.qty, price: l.price })), subtotal: sub, fee: f, total: sub + f };
+    SWR.placeOrder(order);
+    const areaL = (AREAS.find(x => x[0] === a) || [a, a])[AR ? 1 : 0];
+    const msg = AR
+      ? `مرحبا SWR! طلب جديد ${order.no}\n\n${lines.map(l => `• ${nm(l.p)} (${cn(l.col)}، ${l.size}) ×${l.qty}: ${SWR.money(l.price * l.qty)}`).join('\n')}\n\nالتوصيل: ${f ? SWR.money(f) : 'مجاني'}\nالمجموع: ${SWR.money(order.total)}\nالدفع: ${pay[2]}\n\nالاسم: ${n}\nالرقم: ${ph}\nالمنطقة: ${areaL}\nالعنوان: ${d}${order.customer.note ? '\nملاحظة: ' + order.customer.note : ''}`
+      : `Hi SWR! New order ${order.no}\n\n${order.items.map(i => `• ${i.name} (${i.color}, ${i.size}) ×${i.qty}: ${SWR.money(i.price * i.qty)}`).join('\n')}\n\nDelivery: ${f ? SWR.money(f) : 'Free'}\nTotal: ${SWR.money(order.total)}\nPayment: ${pay[1]}\n\nName: ${n}\nPhone: ${ph}\nArea: ${a}\nAddress: ${d}${order.customer.note ? '\nNote: ' + order.customer.note : ''}`;
+    app.innerHTML = `<div class="done"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h1 class="dsp" data-split>${tr('Got it.', 'وصل طلبك.')}</h1>
+      <p>${tr('Send it to us on WhatsApp so we can confirm the sizes and the delivery time.', 'ابعتلنا ياه عالواتساب لنأكّد القياسات ووقت التوصيل.')}</p>
+      <div class="no">${tr('Order', 'الطلب')} ${bidi(order.no)} · ${money(order.total)}</div>
+      <div class="btns"><a class="btn" href="${wa(msg)}" target="_blank" rel="noopener">${I.wa}<span>${tr('Send it on WhatsApp', 'ابعته عالواتساب')}</span></a><a class="btn o" href="shop/index.html">${tr('Keep shopping', 'كمّل تسوّق')}</a></div>
+      <p class="demo">${tr('Demo: orders also show up in the staff panel on this device.', 'ديمو: الطلبات بتبيّن كمان بلوحة الموظفين على هالجهاز.')}</p></div>`;
+    reveal(); scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  form();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>SWR Men's Wear</title>
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial' font-weight='900' font-size='21' fill='white' text-anchor='middle'%3ESWR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('swr-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/swr.css">
+<style>
+main{padding:calc(var(--annH) + var(--navH) + 24px) 0 90px}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:20px;display:flex;gap:8px}
+.crumb a:hover{color:var(--ink)}
+.pp{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}
+.gal{display:grid;grid-template-columns:76px 1fr;gap:12px;position:sticky;top:calc(var(--annH) + var(--navH) + 20px)}
+.th{display:grid;gap:8px;align-content:start}
+.th button{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--stone);opacity:.55;transition:opacity .25s,box-shadow .25s}
+.th button.on{opacity:1;box-shadow:0 0 0 1.5px var(--ink)}
+.th button img{width:100%;height:100%;object-fit:cover}
+.th .tl{position:absolute;inset:auto 0 0;padding:3px;background:rgba(255,255,255,.85);font:700 8px/1.2 var(--b);letter-spacing:.1em;text-transform:uppercase;text-align:center}
+html[lang=ar] .th .tl{font:600 10px/1.3 "Alexandria"}
+.main{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--stone);cursor:zoom-in;touch-action:pan-y}
+.main .sl{position:absolute;inset:0;opacity:0;transition:opacity .5s,transform .8s var(--e);transform:scale(1.03)}
+.main .sl.on{opacity:1;transform:none}
+.main .sl img{width:100%;height:100%;object-fit:cover}
+.main.zoomed{cursor:zoom-out}
+.main.zoomed .sl.on{transform:scale(1.9);transform-origin:var(--zx,50%) var(--zy,50%);transition:transform .5s var(--e)}
+.main .tg{position:absolute;top:14px;inset-inline-start:14px;z-index:2;padding:6px 10px;background:var(--ink);color:#fff;font:700 10px/1 var(--b);letter-spacing:.16em;text-transform:uppercase}
+.main .soon{position:absolute;top:14px;inset-inline-end:14px;z-index:2;padding:6px 10px;background:rgba(255,255,255,.88);font:700 10px/1 var(--b);letter-spacing:.14em;text-transform:uppercase}
+html[lang=ar] .main .tg,html[lang=ar] .main .soon{font:700 12px/1 "Alexandria"}
+.main .cap{position:absolute;bottom:14px;inset-inline-start:14px;z-index:2;font:700 11px/1 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+html[lang=ar] .main .cap{font:600 13px/1 "Alexandria"}
+.nav2{position:absolute;top:50%;z-index:2;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.9);display:grid;place-items:center;translate:0 -50%;opacity:0;transition:opacity .3s}
+.main:hover .nav2{opacity:1}
+.nav2.l{left:12px}.nav2.r{right:12px}
+.dots{position:absolute;bottom:16px;inset-inline-end:16px;z-index:2;display:flex;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.25);transition:width .3s,background .3s}
+.dots i.on{width:18px;border-radius:3px;background:var(--ink)}
+.info>.k{margin-bottom:10px}
+.info h1{font:800 clamp(28px,2.8vw,42px)/.98 var(--d);letter-spacing:-.045em;text-transform:uppercase}
+html[lang=ar] .info h1{font:800 clamp(24px,2.4vw,34px)/1.35 "Alexandria"}
+.price{display:flex;gap:12px;align-items:baseline;margin-top:14px;font-size:24px;font-weight:700}
+.price s{color:var(--mut);font-weight:400;font-size:18px}
+.desc{color:var(--mut);margin-top:14px;max-width:46ch}
+.blk{margin-top:26px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font:700 11px/1.2 var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+html[lang=ar] .hd{font:700 13px/1.4 "Alexandria"}
+.hd b{color:var(--ink)}
+.hd .lnk{letter-spacing:0;text-transform:none;color:var(--ink);display:inline-flex;gap:6px;align-items:center;font-size:13px}
+.hd .lnk .ico{width:16px;height:16px}
+.recn{margin-top:10px;font-size:13px;color:var(--mut)}
+.recn b{color:var(--ink)}
+.buy{display:flex;gap:10px;margin-top:22px}
+.buy .btn{flex:1;height:58px}
+.or{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;height:52px;box-shadow:inset 0 0 0 1px var(--line);font-weight:700;font-size:14px;transition:background .2s}
+.or:hover{background:#fff}
+.feats{list-style:none;display:grid;gap:8px}
+.feats li{display:flex;gap:10px;align-items:center}
+.feats li:before{content:"";width:6px;height:6px;background:var(--ink);flex:none}
+.acc{border-top:1px solid var(--line);margin-top:26px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;cursor:pointer;font-weight:700}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";font-size:22px;font-weight:400;transition:transform .3s}
+.acc details[open] summary:after{transform:rotate(45deg)}
+.acc .ac{padding:0 0 18px;color:var(--mut)}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
+.perks div{background:#fff;padding:14px;font-size:13px;color:var(--mut)}
+.perks b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.more{margin-top:clamp(70px,9vw,120px)}
+.more h2{font-size:clamp(30px,3.8vw,58px);margin-bottom:28px}
+.sbar{position:fixed;inset:auto 0 0;z-index:60;background:var(--paper);box-shadow:0 -1px 0 var(--line),0 -14px 30px rgba(0,0,0,.06);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;transform:translateY(110%);transition:transform .5s var(--e)}
+.sbar.on{transform:none}
+.sbar .tx{flex:1;min-width:0}
+.sbar .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .tx span{font-size:13px;color:var(--mut)}
+.sbar .btn{height:50px}
+.nf{text-align:center;padding:100px 0}
+.nf h1{font-size:clamp(44px,8vw,110px);margin-bottom:20px}
+@media (max-width:900px){.pp{grid-template-columns:1fr}.gal{position:relative;top:0;grid-template-columns:1fr;margin-inline:calc(-1*var(--pad))}.th{display:none}.main{aspect-ratio:4/4.6}.nav2{display:none}.perks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main id="main"></main>
+<div class="sbar" id="sbar"><div class="tx"><b id="sbN"></b><span id="sbP"></span></div><button type="button" class="btn" id="sbAdd"></button></div>
+<footer data-foot></footer>
+<script src="assets/catalog.js"></script>
+<script src="assets/swr.js"></script>
+<script>
+(() => {
+  const { $, $$, esc, t, tr, nm, cn, dsc, dts, catName, money, bidi, wa, I, card, chrome, reveal, toast, sizeOpen, open, myRec, media, fly, AR } = UI;
+  chrome('product');
+  const qs = new URLSearchParams(location.search), id = qs.get('id');
+  const p = SWR.visible().find(x => x.id === id), main = $('#main');
+  if (!p) { main.innerHTML = `<div class="wrap nf"><h1 class="dsp">${tr('Gone', 'راحت')}</h1><p style="color:var(--mut);margin-bottom:24px">${tr('This piece isn’t on the rails anymore.', 'هالقطعة ما عادت عالرفوف.')}</p><a class="btn" href="shop/index.html">${tr('See what’s in', 'شوف شو في')}${I.arrow}</a></div>`; $('#sbar').remove(); return; }
+  document.title = `${nm(p)} · SWR Men's Wear`;
+  let ci = 0, size = null, qty = 1;
+  const ic = qs.get('c'); if (ic) { const k = p.colors.findIndex(c => c.name === ic); if (k >= 0) ci = k; }
+  const n = p.sizes.length, rec0 = () => myRec(p.sizeType);
+
+  main.innerHTML = `<div class="wrap">
+    <div class="crumb"><a href="shop/index.html">${t('shop')}</a><span>/</span><a href="shop/index.html?cat=${p.cat}">${esc(catName(p.cat))}</a></div>
+    <div class="pp">
+      <div class="gal"><div class="th" id="th"></div><div class="main" id="mi"></div></div>
+      <div class="info">
+        <span class="k">SWR · ${esc(catName(p.cat))}</span>
+        <h1 data-split>${esc(nm(p))}</h1>
+        <div class="price rv">${money(p.price)}${p.old ? `<s>${money(p.old)}</s>` : ''}</div>
+        <p class="desc rv">${esc(dsc(p))}</p>
+        <div class="blk rv"><div class="hd"><span>${t('colour')} · <b id="cName"></b></span></div><div class="cols" id="cols"></div></div>
+        <div class="blk rv" id="sizeBlk"><div class="hd"><span>${t('size')} <b id="sName"></b></span><button type="button" class="lnk" data-size="${p.sizeType}">${I.ruler}${t('findSize')}</button></div>
+          <div class="sizes ${n === 6 ? 'n6' : n > 6 ? 'n8' : ''}" id="sizes"></div><p class="recn" id="recn"></p></div>
+        <div class="buy rv"><div class="qty"><button type="button" id="qm" aria-label="-">−</button><output id="qn">1</output><button type="button" id="qp" aria-label="+">+</button></div>
+          <button type="button" class="btn mag" id="add">${I.bag}<span>${tr('Add to bag', 'زيد عالشنطة')}</span></button></div>
+        <a class="or rv" id="orWa" href="#" target="_blank" rel="noopener">${I.wa}${tr('Or order it on WhatsApp', 'أو اطلبها عالواتساب')}</a>
+        <div class="perks rv"><div><b>${t('delivery')}</b>${tr('Pay on delivery', 'الدفع عند الاستلام')}</div><div><b>${tr('Try it in store', 'جرّب بالمحل')}</b>${t('addrShort')}</div><div><b>${tr('Wrong size?', 'القياس مش مظبوط؟')}</b>${tr('Message us, we sort it', 'راسلنا ومنزبّطها')}</div></div>
+        <div class="acc rv">
+          <details open><summary>${tr('Details', 'التفاصيل')}</summary><div class="ac"><ul class="feats">${dts(p).map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
+          <details><summary>${tr('Delivery & payment', 'التوصيل والدفع')}</summary><div class="ac">${tr('We deliver all over Lebanon. Pay cash when it arrives, or by Whish/OMT. We confirm every order on WhatsApp first.', 'منوصّل لكل لبنان. بتدفع كاش عند الاستلام، أو ويش/OMT. منأكّد كل طلب عالواتساب قبل.')}</div></details>
+          <details><summary>${t('sizeguide')}</summary><div class="ac"><button type="button" class="lnk" data-size="${p.sizeType}">${tr('Open the size helper', 'افتح مساعد القياس')}</button></div></details>
+        </div>
+      </div>
+    </div>
+    <section class="more"><h2 class="dsp" data-split>${tr('Wear it with', 'البسها مع')}</h2><div class="cards" id="more"></div></section>
+  </div>`;
+
+  const VIEWS = [tr('Front', 'قدّام'), tr('Back', 'ورا'), tr('Detail', 'تفصيل')];
+  let at = 0, items = [];
+  function gallery() {
+    const c = p.colors[ci], photos = c.imgs && c.imgs.length;
+    items = photos ? c.imgs.map((s, k) => ({ html: media(p, c, k), label: '' })) : ['front', 'back', 'detail'].map((v, k) => ({ html: media(p, c, 0, v), label: VIEWS[k] }));
+    const mi = $('#mi');
+    mi.innerHTML = `${p.tag ? `<span class="tg">${t('tagNew')}</span>` : ''}${photos ? '' : `<span class="soon">${t('soon')}</span>`}
+      ${items.map((it, k) => `<div class="sl ${k === at ? 'on' : ''}">${it.html}</div>`).join('')}<span class="cap" id="cap"></span>
+      ${items.length > 1 ? `<button type="button" class="nav2 l" aria-label="Previous"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="nav2 r" aria-label="Next"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button><div class="dots">${items.map((_, k) => `<i class="${k === at ? 'on' : ''}"></i>`).join('')}</div>` : ''}`;
+    $('#th').innerHTML = items.map((it, k) => `<button type="button" class="${k === at ? 'on' : ''}" data-k="${k}" aria-label="${esc(it.label || 'View ' + (k + 1))}">${it.html}${it.label ? `<span class="tl">${it.label}</span>` : ''}</button>`).join('');
+    $$('#th button').forEach(b => b.onclick = () => show(+b.dataset.k));
+    const l = $('.nav2.l', mi), r = $('.nav2.r', mi);
+    if (l) { l.onclick = e => { e.stopPropagation(); show(at - 1); }; r.onclick = e => { e.stopPropagation(); show(at + 1); }; }
+    $('#cap').textContent = items[at] ? items[at].label : '';
+  }
+  function show(k) {
+    at = (k + items.length) % items.length; $('#mi').classList.remove('zoomed');
+    $$('#mi .sl').forEach((s, j) => s.classList.toggle('on', j === at));
+    $$('#th button').forEach((b, j) => b.classList.toggle('on', j === at));
+    $$('#mi .dots i').forEach((d, j) => d.classList.toggle('on', j === at));
+    $('#cap').textContent = items[at].label;
+  }
+  const mi = $('#mi');
+  mi.addEventListener('click', e => { if (e.target.closest('button')) return; if (!UI.fine) { show(at + 1); return; } const r = mi.getBoundingClientRect(); mi.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%'); mi.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%'); mi.classList.toggle('zoomed'); });
+  mi.addEventListener('pointermove', e => { if (!mi.classList.contains('zoomed')) return; const r = mi.getBoundingClientRect(); mi.style.setProperty('--zx', ((e.clientX - r.left) / r.width * 100) + '%'); mi.style.setProperty('--zy', ((e.clientY - r.top) / r.height * 100) + '%'); });
+  let sx = 0; mi.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  mi.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { e.preventDefault(); show(at + ((dx < 0) !== AR ? 1 : -1)); } });
+
+  function colours() {
+    $('#cols').innerHTML = p.colors.map((c, k) => `<button type="button" class="${k === ci ? 'on' : ''}" data-k="${k}" aria-label="${esc(cn(c))}" title="${esc(cn(c))}"><i style="background:${c.hex}"></i></button>`).join('');
+    $('#cName').textContent = cn(p.colors[ci]);
+    $$('#cols button').forEach(b => b.onclick = () => { ci = +b.dataset.k; at = 0; colours(); gallery(); links(); });
+  }
+  let rec = rec0();
+  function sizes() {
+    $('#sizes').innerHTML = p.sizes.map(s => `<button type="button" data-s="${s}" class="${s === size ? 'on' : ''}" ${p.soldOut.includes(s) ? 'disabled' : ''}>${s}${s === rec ? `<em>${t('you')}</em>` : ''}</button>`).join('');
+    $('#sName').textContent = size ? '· ' + size : '';
+    $('#recn').innerHTML = rec ? (AR ? `قياسك المحفوظ: <b dir="ltr">${rec}</b>` : `Your saved size: <b>${rec}</b>`) : '';
+    $$('#sizes button').forEach(b => b.onclick = () => { size = b.dataset.s; $('#sizeBlk').classList.remove('need'); sizes(); links(); });
+  }
+  function links() {
+    const c = p.colors[ci];
+    $('#orWa').href = wa(AR ? `مرحبا SWR! بدّي اطلب:\n${nm(p)}\nاللون: ${cn(c)}\nالقياس: ${size || '(مش متأكد، ساعدوني)'}\nالعدد: ${qty}` : `Hi SWR! I want to order:\n${p.name}\nColour: ${c.name}\nSize: ${size || '(not sure, can you help?)'}\nQuantity: ${qty}`);
+    $('#sbN').textContent = nm(p); $('#sbP').innerHTML = `${money(p.price)} · ${esc(cn(c))}${size ? ' · ' + bidi(size) : ''}`;
+    $('#sbAdd').innerHTML = size ? `${I.bag}<span>${tr('Add', 'زيد')}</span>` : `<span>${tr('Pick size', 'نقّي القياس')}</span>`;
+  }
+  function add() {
+    if (!size) { const b = $('#sizeBlk'); b.classList.remove('need'); void b.offsetWidth; b.classList.add('need'); b.scrollIntoView({ behavior: 'smooth', block: 'center' }); toast(t('pickSize')); return; }
+    SWR.add({ id: p.id, color: p.colors[ci].name, size, qty }); fly($('#mi .sl.on'));
+    toast(`${t('added')} · ${nm(p)} · ${size}`); setTimeout(() => open('bag'), 850);
+  }
+  $('#add').onclick = add; $('#sbAdd').onclick = add;
+  $('#qm').onclick = () => { qty = Math.max(1, qty - 1); $('#qn').textContent = qty; links(); };
+  $('#qp').onclick = () => { qty = Math.min(10, qty + 1); $('#qn').textContent = qty; links(); };
+  document.addEventListener('sizepick', e => { if (e.detail.type !== p.sizeType) return; rec = e.detail.size; if (p.sizes.includes(rec) && !p.soldOut.includes(rec)) size = rec; sizes(); links(); });
+
+  const others = SWR.visible().filter(x => x.id !== p.id);
+  const related = others.filter(x => x.cat !== p.cat).slice(0, 3).concat(others.filter(x => x.cat === p.cat)).slice(0, 4);
+  $('#more').innerHTML = related.map(card).join('');
+  gallery(); colours(); sizes(); links(); reveal(); UI.magnets();
+  const sb = $('#sbar'), addB = $('#add');
+  addEventListener('scroll', () => { const r = addB.getBoundingClientRect(), f = $('.foot').getBoundingClientRect(); sb.classList.toggle('on', r.bottom < 60 && f.top > innerHeight); }, { passive: true });
+})();
+</script>
+</body>
+</html>

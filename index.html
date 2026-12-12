@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SWR Men's Wear · Tarik El Jdideh, Beirut</title>
+<meta name="description" content="SWR Men's Wear in Tarik El Jdideh, Beirut. Jackets, knitwear, hoodies, jeans and sneakers. Order online, delivery all over Lebanon.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial' font-weight='900' font-size='21' fill='white' text-anchor='middle'%3ESWR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/inside.jpg">
+<script>try{if(localStorage.getItem('swr-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/swr.css">
+<style>
+/* intro: the store inside the letters, scroll to open it up */
+.intro{position:relative;height:300vh;background:var(--ink)}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff}
+.stick video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.stick.full video{opacity:1}
+#ic{position:absolute;inset:0;width:100%;height:100%}
+.stick.full #ic{visibility:hidden}
+.stick:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 30%,transparent 50%,rgba(0,0,0,.85));opacity:var(--sh,0)}
+.ilab{position:absolute;z-index:2;top:calc(var(--annH) + var(--navH) + 24px);inset-inline:var(--pad);display:flex;justify-content:space-between;color:var(--mutL);opacity:calc(1 - var(--p,0)*4)}
+.ilab .k{color:inherit}
+.cue{position:absolute;z-index:2;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));translate:-50% 0;display:grid;justify-items:center;gap:12px;color:var(--mutL);opacity:calc(1 - var(--p,0)*6)}
+.cue i{width:1.5px;height:46px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+.cue i:after{content:"";position:absolute;inset:0;background:#fff;animation:cue 1.8s var(--e) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+.ihead{position:absolute;z-index:3;inset:auto 0 0;padding:0 var(--pad) calc(clamp(30px,7vh,70px) + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;pointer-events:none}
+.ihead h1{font-size:clamp(32px,4.6vw,76px)}
+.ihead h1 .l{display:block;overflow:hidden;padding-bottom:.04em}
+.ihead h1 .l>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--e)}
+.ihead h1 .l:nth-child(2)>span{transition-delay:.1s;color:transparent;-webkit-text-stroke:1.5px #fff}
+.ihead .side{display:grid;gap:16px;justify-items:end;opacity:0;transform:translateY(20px);transition:opacity .8s,transform 1s var(--e)}
+.ihead .side p{max-width:32ch;text-align:end;color:var(--mutL)}
+.ihead .ctas{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.stick.show .ihead{pointer-events:auto}
+.stick.show .ihead h1 .l>span{transform:none}
+.stick.show .ihead .side{opacity:1;transform:none;transition-delay:.35s}
+.snd{position:absolute;z-index:4;top:calc(var(--annH) + var(--navH) + 18px);inset-inline-end:var(--pad);height:40px;padding:0 14px;border-radius:99px;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.4);border:1px solid var(--lineL);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:700 11px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .5s}
+html[lang=ar] .snd{font:600 13px/1 "Alexandria"}
+.stick.full .snd{opacity:1;pointer-events:auto}
+.snd .bars{display:flex;gap:2px;align-items:flex-end;height:12px}
+.snd .bars i{width:2px;height:4px;background:#fff}
+.snd.on .bars i{animation:eq .9s ease-in-out infinite alternate}.snd.on .bars i:nth-child(2){animation-delay:-.3s}.snd.on .bars i:nth-child(3){animation-delay:-.6s}
+@keyframes eq{to{height:12px}}
+@media (max-width:800px){.intro{height:240vh}.ihead{grid-template-columns:1fr}.ihead .side{justify-items:start}.ihead .side p{text-align:start}.ihead .ctas{justify-content:flex-start}.ilab .k:last-child{display:none}}
+
+/* marquee band */
+.band{padding:26px 0;overflow:hidden;border-bottom:1px solid var(--line);direction:ltr;background:var(--paper)}
+.band .row{display:flex;width:max-content;will-change:transform}
+.band span{display:flex;align-items:center;gap:.5em;padding-inline:.25em;font:800 clamp(30px,4.6vw,68px)/1 var(--d);letter-spacing:-.05em;text-transform:uppercase;white-space:nowrap}
+html[lang=ar] .band span{font-family:"Alexandria";letter-spacing:0}
+.band span:after{content:"✦";font-size:.32em}
+.band .row:nth-child(2) span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+
+/* section heads */
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,50px)}
+.sh h2{font-size:clamp(34px,4.8vw,74px);margin-top:14px}
+.sh p{color:var(--mut);max-width:36ch}
+
+/* categories: big index list */
+.cats{border-top:1px solid var(--line);isolation:isolate}
+.cat{position:relative;display:grid;grid-template-columns:70px 1fr auto;align-items:center;gap:20px;padding:clamp(16px,2.4vw,30px) 0;border-bottom:1px solid var(--line);overflow:hidden}
+.cat i{font:700 12px/1 var(--b);font-style:normal;letter-spacing:.2em;color:var(--mut);padding-inline-start:10px}
+.cat b{font:800 clamp(28px,4vw,60px)/.95 var(--d);letter-spacing:-.05em;text-transform:uppercase;transition:transform .6s var(--e),color .4s}
+html[lang=ar] .cat b{font:800 clamp(24px,3.4vw,48px)/1.3 "Alexandria"}
+.cat .n{display:flex;align-items:center;gap:12px;color:var(--mut);font-weight:700;padding-inline-end:10px}
+.cat .n .ico{transition:transform .5s var(--e)}
+.cat:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--e2);z-index:-1}
+.cat .th{display:none}
+@media (hover:hover){.cat:hover:before{transform:scaleY(1)}.cat:hover b{color:var(--paper);transform:translateX(24px)}html[dir=rtl] .cat:hover b{transform:translateX(-24px)}.cat:hover i,.cat:hover .n{color:var(--mutL)}.cat:hover .n .ico{transform:rotate(-45deg)}html[dir=rtl] .cat:hover .n .ico{transform:scaleX(-1) rotate(-45deg)}}
+.peek{position:fixed;left:0;top:0;z-index:60;width:260px;aspect-ratio:3/4;pointer-events:none;overflow:hidden;background:var(--stone);opacity:0;transform:translate(-50%,-50%) scale(.7) rotate(-6deg);transition:opacity .35s,transform .5s var(--e)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+@media (max-width:800px){.cat{grid-template-columns:1fr auto;gap:14px}.cat i{display:none}.cat .th{display:block;width:64px;aspect-ratio:3/4;object-fit:cover}.cat .n>span:first-child,.cat .n .ico{display:none}}
+
+/* statement: words light up while you scroll */
+.say{background:var(--ink);color:#fff;padding:clamp(100px,14vw,200px) 0}
+.say p{font:800 clamp(26px,3.4vw,54px)/1.08 var(--d);letter-spacing:-.045em;text-transform:uppercase;max-width:17ch}
+html[lang=ar] .say p{font:800 clamp(22px,3vw,44px)/1.45 "Alexandria"}
+.say p span{color:rgba(255,255,255,.14);transition:color .35s}
+.say p span.lit{color:#fff}
+.say .k{color:var(--mutL);margin-bottom:28px}
+
+/* size band */
+.fit{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.fit h2{font-size:clamp(32px,4.2vw,64px);margin-top:14px}
+.fit .lead{color:var(--mut);margin-top:16px;max-width:40ch}
+.calc{background:#fff;padding:clamp(20px,3vw,36px);box-shadow:0 30px 60px -30px rgba(0,0,0,.25)}
+.calc .seg{margin-bottom:16px}
+.calc .out{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
+.calc .out b{font:800 clamp(52px,6vw,84px)/.85 var(--d);letter-spacing:-.06em;display:inline-block}
+.calc .out b.pop{animation:pop .55s var(--e)}
+.calc .out span{color:var(--mut);font-size:14px;max-width:26ch}
+@media (max-width:860px){.fit{grid-template-columns:1fr}}
+
+/* lookbook: pinned horizontal strip */
+.look{position:relative;background:var(--ink);color:#fff}
+.look .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:34px}
+.look .lh{padding:0 var(--pad)}
+.look .lh h2{font-size:clamp(30px,3.8vw,60px);margin-top:12px}
+.look .lh .k{color:var(--mutL)}
+.track{display:flex;gap:16px;padding:0 var(--pad);width:max-content;will-change:transform;direction:ltr}
+.track figure{position:relative;flex:none;width:clamp(230px,24vw,360px);aspect-ratio:3/4.2;overflow:hidden;background:#222}
+.track figure:nth-child(even){translate:0 36px}
+.track img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.2s var(--e)}
+.track figure:hover img{transform:scale(1.02)}
+.track figcaption{position:absolute;inset:auto 14px 14px;display:flex;justify-content:space-between;font:700 11px/1 var(--b);letter-spacing:.22em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+html[lang=ar] .track figcaption{font:600 13px/1 "Alexandria";direction:rtl}
+.prog{margin:0 var(--pad);height:2px;background:rgba(255,255,255,.14);position:relative}
+.prog i{position:absolute;inset:0;background:#fff;transform-origin:left;transform:scaleX(var(--lp,0))}
+html[dir=rtl] .prog i{transform-origin:right}
+@media (max-width:800px){.look{height:auto!important}.look .pin{position:relative;height:auto;padding:90px 0 60px}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;transform:none!important}.track::-webkit-scrollbar{display:none}.track figure{width:72vw;scroll-snap-align:center}.track figure:nth-child(even){translate:none}.prog{display:none}}
+
+/* store */
+.store{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.store .pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--ink)}
+.store .pic img{width:100%;height:118%;object-fit:cover}
+.store h2{font-size:clamp(32px,4.2vw,64px);margin-top:14px}
+.store .lead{margin-top:16px;color:var(--mut);max-width:42ch}
+.info{margin-top:28px;border-top:1px solid var(--line)}
+.info>*{display:grid;grid-template-columns:130px 1fr auto;gap:12px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
+.info dt{color:var(--mut);font-size:14px}
+.info dd{font-weight:700}
+.info .ico{opacity:.4;transition:transform .4s var(--e),opacity .3s}
+.info a:hover .ico{opacity:1;transform:translateX(4px)}
+html[dir=rtl] .info .ico{transform:scaleX(-1)}
+.store .ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+@media (max-width:860px){.store{grid-template-columns:1fr}.info>*{grid-template-columns:100px 1fr auto}}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.perks>div{padding:30px var(--pad);display:flex;gap:16px;align-items:center}
+.perks>div+div{border-inline-start:1px solid var(--line)}
+.perks svg{width:30px;height:30px;flex:none}
+.perks b{display:block}
+.perks span span{display:block;font-size:14px;color:var(--mut)}
+@media (max-width:800px){.perks{grid-template-columns:1fr}.perks>div+div{border-inline-start:0;border-top:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<main>
+<section class="intro" id="intro" aria-label="SWR Men's Wear">
+  <div class="stick" id="stick">
+    <video id="iv" src="assets/v/tour.mp4#t=3" poster="assets/img/inside.jpg" muted loop playsinline preload="auto"></video>
+    <canvas id="ic" aria-hidden="true"></canvas>
+    <div class="ilab"><span class="k" data-ar="شتوية 2026">Winter 2026</span><span class="k" data-ar="طريق الجديدة · بيروت">Tarik El Jdideh · Beirut</span></div>
+    <div class="cue"><span class="k" style="color:inherit" data-ar="مرّر لتفوت">Scroll to step in</span><i></i></div>
+    <button type="button" class="snd" id="snd"><span class="bars"><i></i><i></i><i></i></span><span id="sndT" data-ar="الصوت">Sound</span></button>
+    <div class="ihead">
+      <h1 class="dsp"><span class="l"><span data-ar="الفرق بين">The difference between</span></span><span class="l"><span data-ar="الستايل والموضة.">style and fashion.</span></span></h1>
+      <div class="side"><p data-ar="ملابس رجالية منقّاة قطعة قطعة بطريق الجديدة. اطلب أونلاين، ومنوصّل لكل لبنان.">Men’s wear picked piece by piece in Tarik El Jdideh. Order online, delivered all over Lebanon.</p>
+        <div class="ctas"><a class="btn w mag" href="shop/index.html"><span data-ar="تسوّق الجديد">Shop new in</span><svg class="ico ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn o" href="#store" data-ar="زور المحل">Visit the store</a></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="row" id="b1"></div><div class="row" id="b2"></div></div>
+
+<section class="sec" id="new">
+  <div class="wrap">
+    <div class="sh"><div><span class="k rv" data-ar="وصل جديد">Just in</span><h2 class="dsp" data-split data-ar="الجديد">New in</h2></div><div style="display:grid;gap:16px;justify-items:start"><p class="rv" data-ar="قطع جديدة كل أسبوع. نقّي لونك وقياسك، ومنوصّلك ياها.">Fresh pieces every week. Pick your colour and size and we bring it to you.</p><a class="lnk rv" href="shop/index.html" data-ar="تسوّق الكل">Shop all</a></div></div>
+    <div class="cards" id="newGrid"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0" id="cats">
+  <div class="wrap">
+    <div class="sh"><div><span class="k rv" data-ar="الأقسام">Categories</span><h2 class="dsp" data-split data-ar="شو بدّك تلبس؟">What are you after?</h2></div></div>
+    <div class="cats" id="catList"></div>
+  </div>
+  <div class="peek" id="peek"></div>
+</section>
+
+<section class="say" id="say">
+  <div class="wrap"><span class="k" data-ar="شو يعني SWR">What SWR means</span>
+    <p id="sayP" data-ar="الموضة بتتغيّر كل موسم. الستايل إنّك تعرف شو بيليقلك. هيدا الفرق، وهيدا SWR.">Fashion changes every season. Style is knowing what works on you. That’s the difference, and that’s SWR.</p></div>
+</section>
+
+<section class="sec" id="fit">
+  <div class="wrap fit">
+    <div><span class="k rv" data-ar="مساعد القياس">Size helper</span><h2 class="dsp" data-split data-ar="قياسك ب٥ ثواني.">Your size in 5 seconds.</h2>
+      <p class="lead rv" data-ar="حطّ طولك ووزنك ومنقلّك شو تطلب. منحفظه، وبتشوف «إلك» على قياسك بكل قطعة.">Type your height and weight and we tell you what to order. We remember it and mark “YOU” on your size on every piece.</p>
+      <div class="rv" style="margin-top:24px"><button type="button" class="lnk" data-size data-ar="الدليل الكامل (جينز وسنيكرز كمان)">Full size guide (jeans and sneakers too)</button></div></div>
+    <div class="calc rv">
+      <div class="seg" id="cT"><button type="button" class="on" data-v="tops" data-ar="كنزات وجاكيتات">Tops & jackets</button><button type="button" data-v="bottoms" data-ar="جينز وبناطيل">Jeans & pants</button></div>
+      <div class="g2"><div class="fld"><label for="cH" data-ar="الطول (سم)">Height (cm)</label><input class="inp" id="cH" type="number" inputmode="numeric" placeholder="178"></div><div class="fld"><label for="cW" data-ar="الوزن (كغ)">Weight (kg)</label><input class="inp" id="cW" type="number" inputmode="numeric" placeholder="75"></div></div>
+      <div class="out"><span id="cN">Enter your height and weight</span><b id="cS" dir="ltr">?</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="look" id="look">
+  <div class="pin">
+    <div class="lh"><span class="k" data-ar="من المحل">From the store</span><h2 class="dsp" data-split data-ar="لوك هالموسم.">The look this season.</h2></div>
+    <div class="track" id="track">
+      <figure><img src="assets/img/jacket.jpg" alt="Brown jacket on a mannequin at SWR" loading="lazy"><figcaption><span data-ar="جاكيتات">Outerwear</span><span>01</span></figcaption></figure>
+      <figure><img src="assets/img/puffer.jpg" alt="Puffer jacket on the rail" loading="lazy"><figcaption><span data-ar="منفوخ">Puffers</span><span>02</span></figcaption></figure>
+      <figure><img src="assets/img/shoes.jpg" alt="The sneaker wall at SWR" loading="lazy"><figcaption><span data-ar="سنيكرز">Sneakers</span><span>03</span></figcaption></figure>
+      <figure><img src="assets/img/denim.jpg" alt="Denim look on a mannequin" loading="lazy"><figcaption><span data-ar="جينز">Denim</span><span>04</span></figcaption></figure>
+      <figure><img src="assets/img/wall.jpg" alt="Folded knitwear on the store wall" loading="lazy"><figcaption><span data-ar="تريكو">Knitwear</span><span>05</span></figcaption></figure>
+      <figure><img src="assets/img/rail.jpg" alt="A rail of jackets in the store" loading="lazy"><figcaption><span data-ar="الرفوف">The rails</span><span>06</span></figcaption></figure>
+    </div>
+    <div class="prog"><i id="lp"></i></div>
+  </div>
+</section>
+
+<section class="sec" id="store">
+  <div class="wrap store">
+    <div class="pic cv"><img id="sImg" src="assets/img/front.jpg" alt="The SWR storefront at night" loading="lazy"></div>
+    <div>
+      <span class="k rv" data-ar="المحل">The store</span>
+      <h2 class="dsp" data-split data-ar="تعا جرّب.">Come try it on.</h2>
+      <p class="lead rv" data-ar="حيطان تريكو، رفوف جاكيتات وحيط كامل سنيكرز. لاقينا عند تقاطع دنا بطريق الجديدة.">Walls of knitwear, rails of jackets and a full sneaker wall. Find us at Dana’s intersection in Tarik El Jdideh.</p>
+      <dl class="info">
+        <a class="rv" href="https://maps.app.goo.gl/45cSX1Lsyk16ziJx5" target="_blank" rel="noopener"><dt data-ar="العنوان">Address</dt><dd data-ar="تقاطع دنا، طريق الجديدة، بيروت">Dana’s intersection, Tarik El Jdideh, Beirut</dd><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="rv" href="https://wa.me/96176635359" target="_blank" rel="noopener"><dt data-ar="واتساب">WhatsApp</dt><dd><bdi dir="ltr">76 635 359</bdi></dd><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="rv" href="https://www.instagram.com/swr_.official_/" target="_blank" rel="noopener"><dt>Instagram</dt><dd><bdi dir="ltr">@swr_.official_</bdi></dd><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="rv"><dt data-ar="التوصيل">Delivery</dt><dd data-ar="لكل لبنان، الدفع عند الاستلام">All over Lebanon, pay on delivery</dd></div>
+      </dl>
+      <div class="ctas rv"><a class="btn mag" href="https://maps.app.goo.gl/45cSX1Lsyk16ziJx5" target="_blank" rel="noopener" data-ar="الاتجاهات">Get directions</a><a class="btn o" href="https://wa.me/96176635359" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-ar="راسلنا">Message us</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="perks">
+  <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg><span><b data-ar="توصيل لكل لبنان">Delivery all over Lebanon</b><span data-ar="الدفع كاش عند الاستلام">Pay cash when it arrives</span></span></div>
+  <div class="rv" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg><span><b data-ar="مساعد القياس">Size helper</b><span data-ar="طولك ووزنك، وقياسك جاهز">Height and weight, and your size is ready</span></span></div>
+  <div class="rv" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9 21v-6h6v6"/></svg><span><b data-ar="جرّب بالمحل">Try it in store</b><span data-ar="طريق الجديدة، بيروت">Tarik El Jdideh, Beirut</span></span></div>
+</section>
+</main>
+<footer data-foot></footer>
+
+<script src="assets/catalog.js"></script>
+<script src="assets/swr.js"></script>
+<script>
+(() => {
+  const { $, $$, esc, tr, card, chrome, reveal, i18n, recommend, me, AR, reduce, fine } = UI;
+  i18n(); chrome('home');
+  const stick = $('#stick'), intro = $('#intro'), cv = $('#ic'), x = cv.getContext('2d'), v = $('#iv'), poster = new Image(); poster.src = 'assets/img/inside.jpg';
+  const over = () => { window.SWR_OVER = intro.offsetHeight; }; over(); addEventListener('resize', over);
+
+  /* ---- intro: the store inside S W R; scroll and the letters open up ---- */
+  let W = 0, H = 0, fs = 0, ax = 0, ay = 0, smax = 40, ty = 0, dpr = 1;
+  const FONT = s => `800 ${s}px Syne, "Arial Black", Arial, sans-serif`;
+  function setup() {
+    dpr = Math.min(2, devicePixelRatio || 1); W = cv.width = Math.round(cv.clientWidth * dpr); H = cv.height = Math.round(cv.clientHeight * dpr);
+    x.font = FONT(100); const w100 = x.measureText('SWR').width;
+    fs = Math.min(W * .86 / w100 * 100, H * .46); ty = H * .48;
+    // find the thickest spot of the middle letter, and zoom into it
+    const o = document.createElement('canvas'), k = 260 / W; o.width = 260; o.height = Math.max(1, Math.round(H * k)); const ox = o.getContext('2d');
+    ox.font = FONT(fs * k); ox.textAlign = 'center'; ox.textBaseline = 'middle'; ox.fillStyle = '#000'; ox.fillText('SWR', o.width / 2, ty * k);
+    const d = ox.getImageData(0, 0, o.width, o.height).data, at = (i, j) => { i = Math.round(i); j = Math.round(j); return i >= 0 && j >= 0 && i < o.width && j < o.height && d[(j * o.width + i) * 4 + 3] > 128; };
+    let best = -1, bx = o.width / 2, by = ty * k, br = 2;
+    for (let j = 0; j < o.height; j++) for (let i = Math.round(o.width * .36); i < o.width * .64; i++) {
+      if (!at(i, j)) continue; let r = 1;
+      while (r < 30 && at(i + r, j) && at(i - r, j) && at(i, j + r) && at(i, j - r) && at(i + r * .7, j + r * .7) && at(i - r * .7, j - r * .7) && at(i + r * .7, j - r * .7) && at(i - r * .7, j + r * .7)) r++;
+      const score = r - Math.abs(i - o.width / 2) * .02; if (score > best) { best = score; bx = i; by = j; br = r; }
+    }
+    ax = bx / k; ay = by / k; smax = Math.max(30, Math.hypot(W, H) / Math.max(3, br / k) * 1.2);
+  }
+  let p = 0;
+  const prog = () => { const r = intro.getBoundingClientRect(), span = intro.offsetHeight - innerHeight; return Math.min(1, Math.max(0, -r.top / span)); };
+  const cover = src => { const iw = src.videoWidth || src.naturalWidth || 720, ih = src.videoHeight || src.naturalHeight || 1280, s = Math.max(W / iw, H / ih); return [(W - iw * s) / 2, (H - ih * s) / 2, iw * s, ih * s]; };
+  function draw() {
+    const z = Math.min(1, p / .6), e = z * z * (3 - 2 * z), s = Math.pow(smax, Math.pow(e, 1.7));
+    x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, W, H);
+    x.save(); x.translate(ax, ay); x.scale(s, s); x.translate(-ax, -ay);
+    x.font = FONT(fs); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText('SWR', W / 2, ty); x.restore();
+    x.globalCompositeOperation = 'source-in';
+    const src = poster.complete && poster.naturalWidth ? poster : v; try { const c = cover(src); x.drawImage(src, c[0], c[1], c[2], c[3]); } catch (er) {}
+    x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#0D0D0D'; x.fillRect(0, 0, W, H);
+    x.globalCompositeOperation = 'source-over';
+    if (e < .5) { x.save(); x.translate(ax, ay); x.scale(s, s); x.translate(-ax, -ay); x.font = FONT(fs); x.textAlign = 'center'; x.textBaseline = 'middle'; x.lineWidth = 1.5 * dpr / s; x.strokeStyle = `rgba(255,255,255,${.5 * (1 - e * 2)})`; x.strokeText('SWR', W / 2, ty); x.restore(); }
+    const a = Math.max(0, 1 - e * 6);
+    if (a > 0) { x.globalAlpha = a; x.fillStyle = '#fff'; x.font = `700 ${Math.max(11 * dpr, fs * .062)}px "DM Sans", Arial, sans-serif`; x.textAlign = 'center'; x.fillText("M E N ' S    W E A R", W / 2, ty + fs * .52 + e * H * .2); x.globalAlpha = 1; }
+  }
+  let playing = false, live = true, last = -1;
+  function tick() {
+    p = prog(); stick.style.setProperty('--p', p.toFixed(3)); stick.style.setProperty('--sh', Math.min(1, Math.max(0, (p - .58) * 5)).toFixed(2));
+    const full = p >= .6; stick.classList.toggle('full', full); stick.classList.toggle('show', p >= .66);
+    if (full && !playing) { playing = true; if (!v._s) { v._s = 1; try { v.currentTime = 3; } catch (e) {} } const pr = v.play(); if (pr) pr.catch(() => {}); }
+    if (!full && playing && p < .45) { playing = false; v.pause(); }
+    if (!full && p !== last) { draw(); last = p; }
+  }
+  new IntersectionObserver(es => { live = es[0].isIntersecting; if (!live && playing) { v.pause(); playing = false; } }).observe(intro);
+  (function loop() { if (live) tick(); requestAnimationFrame(loop); })();
+  // the letters show a still of the store (the frame at 3s); the video plays from that frame once they open
+  poster.onload = () => { last = -1; };
+  setup(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { setup(); last = -1; });
+  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40 || !fine) { rw = innerWidth; setup(); last = -1; } });
+  $('#snd').onclick = () => { v.muted = !v.muted; $('#snd').classList.toggle('on', !v.muted); $('#sndT').textContent = v.muted ? tr('Sound', 'الصوت') : tr('Sound on', 'الصوت شغّال'); if (v.paused) v.play().catch(() => {}); };
+
+  /* ---- marquee band: speeds up while you scroll ---- */
+  const words = AR ? ['شتوية 2026', 'جاكيتات', 'تريكو', 'جينز', 'سنيكرز'] : ['Winter 2026', 'Jackets', 'Knitwear', 'Denim', 'Sneakers'];
+  const fill = el => { const one = words.map(w => `<span>${w}</span>`).join(''); el.innerHTML = one + one + one + one; };
+  fill($('#b1')); fill($('#b2'));
+  let off = 0, vel = 0, ly = scrollY;
+  (function band() {
+    const d = scrollY - ly; ly = scrollY; vel += (Math.min(40, Math.abs(d)) * .3 - vel) * .08; off += (reduce ? 0 : .8) + vel;
+    const w1 = $('#b1').scrollWidth / 4 || 1, o = off % w1;
+    $('#b1').style.transform = `translateX(${-o}px)`; $('#b2').style.transform = `translateX(${o - w1}px)`;
+    requestAnimationFrame(band);
+  })();
+
+  /* ---- new in ---- */
+  const all = SWR.visible(), fresh = all.filter(q => q.tag).concat(all.filter(q => !q.tag)).slice(0, 8);
+  $('#newGrid').innerHTML = fresh.map(card).join('');
+
+  /* ---- categories ---- */
+  const cats = SWR.CATS.filter(c => all.some(q => q.cat === c.id));
+  const firstArt = id => { const q = all.find(z => z.cat === id); return q ? UI.art(q.art, q.colors[0].hex) : ''; };
+  $('#catList').innerHTML = cats.map((c, i) => `<a class="cat rv" href="shop/index.html?cat=${c.id}" data-k="${i}"><i>${String(i + 1).padStart(2, '0')}</i><b>${esc(tr(c.name, c.ar))}</b>
+    <span class="n"><span><bdi dir="ltr">${all.filter(q => q.cat === c.id).length}</bdi> ${all.filter(q => q.cat === c.id).length === 1 ? tr('piece', 'قطعة') : tr('pieces', 'قطع')}</span>${c.cover ? `<img class="th" src="${c.cover}" alt="" loading="lazy">` : `<span class="th" style="background:var(--stone);padding:6px">${firstArt(c.id)}</span>`}<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>`).join('');
+  if (fine && !reduce) {
+    const pk = $('#peek'); pk.innerHTML = cats.map(c => c.cover ? `<img src="${c.cover}" alt="">` : `<div class="ph">${firstArt(c.id)}</div>`).join('');
+    let mx = 0, my = 0, px = 0, py = 0;
+    $$('.cat').forEach(a => {
+      a.addEventListener('pointerenter', () => { pk.classList.add('on'); [...pk.children].forEach((im, k) => { im.style.opacity = k === +a.dataset.k ? 1 : 0; }); });
+      a.addEventListener('pointerleave', () => pk.classList.remove('on'));
+    });
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    (function f() { px += (mx - px) * .14; py += (my - py) * .14; pk.style.left = px + 'px'; pk.style.top = py + 'px'; requestAnimationFrame(f); })();
+  }
+
+  /* ---- statement: words light up ---- */
+  const sp = $('#sayP'); sp.innerHTML = sp.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) ? w : `<span>${esc(w)}</span>`).join('');
+  const sw = $$('span', sp);
+  function lightUp() { const r = sp.getBoundingClientRect(), k = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .3))); const n = Math.round(k * sw.length); sw.forEach((s, i) => s.classList.toggle('lit', i < n)); }
+
+  /* ---- size band ---- */
+  let cT = 'tops'; const m0 = me(); if (m0.h) $('#cH').value = m0.h; if (m0.w) $('#cW').value = m0.w;
+  function calc() {
+    const h = +$('#cH').value, w = +$('#cW').value, r = recommend(cT, { h, w }, 0), b = $('#cS');
+    if (!r) { b.textContent = '?'; $('#cN').textContent = tr('Enter your height and weight', 'حطّ طولك ووزنك'); return; }
+    if (b.textContent !== r.size) { b.textContent = r.size; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+    $('#cN').textContent = r.note; try { localStorage.setItem('swr-me', JSON.stringify(Object.assign(me(), { h, w }))); } catch (e) {}
+  }
+  $('#cH').oninput = $('#cW').oninput = calc;
+  $$('#cT button').forEach(b => b.onclick = () => { cT = b.dataset.v; $$('#cT button').forEach(o => o.classList.toggle('on', o === b)); calc(); });
+  calc();
+
+  /* ---- lookbook: scrolling moves the strip sideways ---- */
+  const look = $('#look'), track = $('#track');
+  function lookSize() { if (innerWidth <= 800) { look.style.height = ''; return; } look.style.height = (innerHeight + Math.max(0, track.scrollWidth - innerWidth)) + 'px'; }
+  function lookMove() {
+    if (innerWidth <= 800) return;
+    const r = look.getBoundingClientRect(), span = Math.max(1, look.offsetHeight - innerHeight), k = Math.min(1, Math.max(0, -r.top / span)), d = Math.max(0, track.scrollWidth - innerWidth);
+    track.style.transform = `translateX(${-k * d}px)`; $('#lp').style.setProperty('--lp', k);
+  }
+  lookSize(); addEventListener('resize', lookSize); addEventListener('load', () => { lookSize(); over(); });
+
+  /* ---- store photo parallax ---- */
+  const sImg = $('#sImg');
+  function par() { const r = sImg.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; sImg.style.translate = `0 ${((r.top + r.height / 2) / innerHeight - .5) * -60 - 30}px`; }
+
+  let q = false; addEventListener('scroll', () => { if (q) return; q = true; requestAnimationFrame(() => { q = false; lightUp(); lookMove(); par(); }); }, { passive: true });
+  lightUp(); lookMove(); par();
+  reveal(); UI.magnets();
+})();
+</script>
+</body>
+</html>

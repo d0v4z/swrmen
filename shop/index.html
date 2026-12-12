@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Shop · SWR Men's Wear</title>
+<meta name="description" content="Jackets, knitwear, hoodies, jeans, pants and sneakers from SWR Men's Wear, Tarik El Jdideh. Delivered all over Lebanon.">
+<meta name="theme-color" content="#0D0D0D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Ctext x='32' y='41' font-family='Arial Black,Arial' font-weight='900' font-size='21' fill='white' text-anchor='middle'%3ESWR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Alexandria:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem('swr-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<link rel="stylesheet" href="assets/swr.css">
+<style>
+.top{padding:clamp(60px,8vw,110px) 0 28px}
+.top .row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.top h1{font-size:clamp(40px,6vw,96px);margin-top:12px}
+.top p{color:var(--mut);max-width:36ch}
+.bar{position:sticky;top:calc(var(--annH) + var(--navH));z-index:20;background:rgba(242,240,235,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-block:1px solid var(--line);padding:12px 0;margin-bottom:26px;transition:top .45s var(--e)}
+html:has(.nav.up) .bar{top:0}
+.bar .wrap{display:flex;gap:12px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;height:42px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);font:700 12px/1 var(--b);letter-spacing:.12em;text-transform:uppercase;transition:background .25s,color .25s}
+html[lang=ar] .chips button{font:600 14px/1 "Alexandria"}
+.chips button span{opacity:.5;margin-inline-start:6px}
+.chips button.on{background:var(--ink);color:#fff;box-shadow:none}
+.tools{display:flex;gap:8px}
+.tools .inp{height:42px;width:180px;font-size:14px;border-radius:99px;padding:0 16px}
+.tools select.inp{width:auto;padding-inline-end:38px}
+.sizebn{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:20px 22px;margin-bottom:26px}
+.sizebn b{font:800 21px/1.1 var(--d);letter-spacing:-.03em;text-transform:uppercase}
+html[lang=ar] .sizebn b{font:800 19px/1.4 "Alexandria"}
+.sizebn span{display:block;color:var(--mutL);font-size:14px;margin-top:4px}
+.sizebn .me{display:flex;align-items:center;gap:10px}
+.sizebn .me i{font:800 30px/1 var(--d);font-style:normal}
+.count{font-size:13px;color:var(--mut);margin-bottom:14px}
+.none{padding:70px 0;text-align:center;color:var(--mut)}
+.none b{display:block;font:800 30px/1 var(--d);text-transform:uppercase;color:var(--ink);margin-bottom:12px}
+main{padding-bottom:90px}
+.grid-in .pc{animation:cardIn .7s var(--e) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px)}}
+@media (max-width:900px){.bar .wrap{flex-wrap:wrap}.tools{width:100%}.tools .inp{flex:1;width:auto}}
+</style>
+</head>
+<body>
+<main>
+  <section id="rail" aria-label="The rail"></section>
+  <section class="top"><div class="wrap row">
+    <div><span class="k" data-ar="المحل · طريق الجديدة">The store · Tarik El Jdideh</span><h1 class="dsp" data-split data-ar="تسوّق">Shop all</h1></div>
+    <p class="rv" data-ar="كل شي عالرفوف هلّق. نقّي القطعة، اللون والقياس. منوصّل لكل لبنان.">Everything on the rails right now. Pick your piece, your colour and your size. We deliver all over Lebanon.</p>
+  </div></section>
+  <div class="bar"><div class="wrap">
+    <div class="chips" id="chips" role="tablist"></div>
+    <div class="tools"><input class="inp" id="q" type="search" placeholder="Search" data-ip="search" aria-label="Search">
+      <select class="inp" id="sort" aria-label="Sort"></select></div>
+  </div></div>
+  <div class="wrap">
+    <div class="sizebn rv" id="sizebn"></div>
+    <div class="count" id="count"></div>
+    <div class="cards" id="grid"></div>
+    <div class="none" id="none" hidden></div>
+  </div>
+</main>
+<footer data-foot></footer>
+<script src="assets/catalog.js"></script>
+<script src="assets/swr.js"></script>
+<script>
+(() => {
+  const { $, $$, tr, card, chrome, reveal, i18n, addT, me, myRec, AR } = UI;
+  addT({ search: ['Search', 'فتّش'] });
+  i18n(); chrome('shop');
+  const params = new URLSearchParams(location.search);
+  let cat = params.get('cat') || 'all', q = '', sort = 'feat';
+  const all = SWR.visible();
+  const cats = [{ id: 'all', name: 'All', ar: 'الكل' }].concat(SWR.CATS.filter(c => all.some(p => p.cat === c.id)));
+  if (!cats.some(c => c.id === cat)) cat = 'all';
+  $('#chips').innerHTML = cats.map(c => `<button type="button" role="tab" data-c="${c.id}">${tr(c.name, c.ar)}<span><bdi dir="ltr">${c.id === 'all' ? all.length : all.filter(p => p.cat === c.id).length}</bdi></span></button>`).join('');
+  $('#sort').innerHTML = [['feat', 'Featured', 'المختار'], ['new', 'New first', 'الجديد أوّل'], ['low', 'Price: low to high', 'السعر: من الأرخص'], ['high', 'Price: high to low', 'السعر: من الأغلى']].map(o => `<option value="${o[0]}">${tr(o[1], o[2])}</option>`).join('');
+  function banner() {
+    const r = myRec('tops');
+    $('#sizebn').innerHTML = r
+      ? `<div><b>${tr('Your size is saved', 'قياسك محفوظ')}</b><span>${tr('We mark “YOU” on your size on every piece.', 'منعلّم «إلك» على قياسك بكل قطعة.')}</span></div><div class="me"><span>${tr('Tops', 'كنزات')}</span><i dir="ltr">${r}</i><button type="button" class="btn w s" data-size>${tr('Change', 'غيّر')}</button></div>`
+      : `<div><b>${tr('Not sure about your size?', 'مش متأكد من قياسك؟')}</b><span>${tr('Type your height and weight, get your size in 5 seconds.', 'حطّ طولك ووزنك، وخود قياسك ب٥ ثواني.')}</span></div><button type="button" class="btn w s" data-size>${tr('Find my size', 'لاقي قياسي')}</button>`;
+  }
+  function render(anim) {
+    $$('#chips button').forEach(b => { b.classList.toggle('on', b.dataset.c === cat); b.setAttribute('aria-selected', b.dataset.c === cat); });
+    let list = all.filter(p => (cat === 'all' || p.cat === cat) && (!q || [p.name, p.ar, p.cat, ...p.colors.map(c => c.name + ' ' + (c.ar || ''))].join(' ').toLowerCase().includes(q)));
+    if (sort === 'low') list.sort((a, b) => a.price - b.price);
+    if (sort === 'high') list.sort((a, b) => b.price - a.price);
+    if (sort === 'new') list.sort((a, b) => (b.tag ? 1 : 0) - (a.tag ? 1 : 0));
+    const g = $('#grid'); g.classList.toggle('grid-in', !!anim); g.innerHTML = list.map(card).join('');
+    if (anim) $$('.pc', g).forEach(c => c.classList.add('in')); else reveal(g);
+    $('#count').innerHTML = `<bdi dir="ltr">${list.length}</bdi> ${tr(list.length === 1 ? 'piece' : 'pieces', 'قطعة')}`;
+    $('#none').hidden = list.length > 0;
+    $('#none').innerHTML = `<b>${tr('Nothing here', 'ما في شي')}</b><button type="button" class="btn o s" id="clear">${tr('Clear filters', 'امسح الفلاتر')}</button>`;
+    const c = $('#clear'); if (c) c.onclick = () => { cat = 'all'; q = ''; $('#q').value = ''; render(true); };
+    const u = new URL(location.href); if (cat === 'all') u.searchParams.delete('cat'); else u.searchParams.set('cat', cat); history.replaceState(null, '', u);
+  }
+  $('#chips').onclick = e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.c; render(true); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); };
+  $('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); render(true); };
+  $('#sort').onchange = e => { sort = e.target.value; render(true); };
+  document.addEventListener('sizepick', () => { banner(); render(true); });
+  banner(); render(false); reveal();
+  if (params.get('cat')) setTimeout(() => $('.bar').scrollIntoView({ behavior: 'smooth' }), 600);
+})();
+</script>
+<script src="assets/rail.js"></script>
+</body>
+</html>

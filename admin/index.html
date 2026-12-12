@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<base href="../">
+<title>Staff · SWR Men's Wear</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%230b0b0b'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3'%3E%3Cpath d='M14 46V20l18 18 18-18v26'/%3E%3Cpath d='M20 46V32l12 12 12-12v14'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/swr.css">
+<style>
+:root{--bg:var(--paper);--bg2:#fff;--mute:var(--mut);--dim:var(--mut);--cream:var(--ink);--disp:var(--d);--mono:var(--b)}
+body{background:var(--paper)}
+.mk{font:800 26px/1 var(--d);letter-spacing:-.06em}
+.login{min-height:100svh;display:grid;place-items:center;padding:24px}
+.login .box{width:min(400px,100%);border:1px solid var(--line);border-radius:26px;padding:28px;background:var(--bg2)}
+.login img{height:22px;margin-bottom:24px}
+.login h1{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:28px;letter-spacing:-.04em;margin-bottom:6px}
+.login p{color:var(--mute);margin-bottom:18px;font-size:14px}
+.top{position:sticky;top:0;z-index:20;background:rgba(242,240,235,.95);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0}
+.top img{height:18px}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs button{padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;color:var(--mute);white-space:nowrap;border:1px solid transparent}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs button b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bad);color:#fff;font-size:11px;margin-left:6px}
+.pane{padding:28px 0 80px}
+.pane h2{font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:28px;letter-spacing:-.04em}
+.phd{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.kpi div{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--bg2)}
+.kpi b{display:block;font-family:var(--disp);font-stretch:125%;font-weight:800;font-size:28px;letter-spacing:-.04em}
+.kpi span{color:var(--dim)}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.flt button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.flt button.on{border-color:var(--cream);color:var(--ink)}
+.ord{border:1px solid var(--line);border-radius:20px;padding:18px;background:var(--bg2);margin-bottom:12px}
+.ord .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.ord .h b{font-size:17px}
+.ord .who{color:var(--mute);font-size:14px;margin-top:6px;line-height:1.5}
+.ord ul{list-style:none;margin:12px 0;display:grid;gap:4px;font-size:14px}
+.ord li{display:flex;justify-content:space-between;gap:10px}
+.ord .f{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.st{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}
+.st.new{background:#ff6b6b;color:#fff}.st.confirmed{background:#E6E2DA;color:#0D0D0D}.st.out{background:#7aa7ff;color:#0b0b0b}.st.delivered{background:#5fd38d;color:#0b0b0b}.st.cancelled{background:#444;color:#ddd}
+.sm{padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600}
+.sm.cr{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sm.bad{color:var(--bad)}
+select.sm{background:#fff}
+.prow{border:1px solid var(--line);border-radius:20px;background:var(--bg2);margin-bottom:10px;overflow:hidden}
+.prow .r{display:grid;grid-template-columns:56px 1fr 110px auto;gap:14px;align-items:center;padding:12px 14px}
+.prow .r img{width:56px;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:#222}
+.prow .r .n b{display:block}
+.prow .r .n span{color:var(--dim);font-size:13px}
+.prow .r .inp{padding:10px 12px;font-size:15px}
+.prow.off .r{opacity:.5}
+.ed{border-top:1px solid var(--line);padding:16px;display:none;gap:14px}
+.prow.open .ed{display:grid}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.szs{display:flex;gap:6px;flex-wrap:wrap}
+.szs button{min-width:46px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);font-weight:700;font-size:13px}
+.szs button.out{background:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,107,107,.25) 5px 6px);color:var(--bad);text-decoration:line-through}
+.colrow{display:grid;grid-template-columns:42px 1fr 120px auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px}
+.colrow input[type=color]{width:42px;height:42px;border:0;background:none;padding:0}
+.imgs{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
+.imgs .im{position:relative;width:58px;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#222}
+.imgs .im img{width:100%;height:100%;object-fit:cover}
+.imgs .im button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,.7);font-size:12px;line-height:1}
+.imgs label{width:58px;aspect-ratio:4/5;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center;font-size:22px;color:var(--mute);cursor:pointer}
+.aph{display:grid;place-items:center;width:56px;aspect-ratio:4/5;border-radius:10px;background:var(--stone);padding:6px}
+.colrow{grid-template-columns:42px 1fr 1fr auto!important}
+.tg2{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.sw-t{position:relative;width:44px;height:26px;border-radius:999px;background:#c9c5bd;transition:background .2s;flex:none}
+.sw-t::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s var(--e)}
+.sw-t.on{background:var(--ok)}.sw-t.on::after{transform:translateX(18px)}
+.set{display:grid;gap:14px;max-width:620px}
+.note{color:var(--dim);font-size:13px;line-height:1.5}
+@media (max-width:899px){.kpi{grid-template-columns:1fr 1fr}.prow .r{grid-template-columns:48px 1fr 84px;gap:10px}.prow .r .act{grid-column:1/-1;display:flex;gap:8px}.g3{grid-template-columns:1fr}.colrow{grid-template-columns:42px 1fr}.top .wrap{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/swr.js"></script>
+<script>document.documentElement.lang="en";document.documentElement.dir="ltr";</script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PASS = 'swr2026';   // demo password: change before going live
+  const app = $('#app');
+  let tt; const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2000); };
+  const STAT = [['new', 'New'], ['confirmed', 'Confirmed'], ['out', 'Out for delivery'], ['delivered', 'Delivered'], ['cancelled', 'Cancelled']];
+
+  function login() {
+    app.innerHTML = `<div class="login"><div class="box"><span class="mk">SWR</span><h1 style="margin-top:20px">Staff only</h1><p>Orders, products, prices and sizes.</p>
+      <div class="fld"><label for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="current-password"></div>
+      <button class="btn cr full" id="go" style="margin-top:14px">Enter</button><p class="demo" style="margin-top:16px">Demo password: swr2026</p></div></div>`;
+    const go = () => { if ($('#pw').value === PASS) { sessionStorage.setItem('swr-admin', '1'); shell(); } else { $('#pw').classList.add('err'); toast('Wrong password'); } };
+    $('#go').onclick = go; $('#pw').onkeydown = e => { if (e.key === 'Enter') go(); };
+  }
+
+  let tab = 'orders', filter = 'all', openId = null;
+  function shell() {
+    const nNew = SWR.orders().filter(o => o.status === 'new').length;
+    app.innerHTML = `<div class="top"><div class="wrap"><a href="index.html" class="mk">SWR</a>
+      <div class="tabs"><button data-t="orders">Orders${nNew ? `<b>${nNew}</b>` : ''}</button><button data-t="products">Products</button><button data-t="settings">Settings</button></div>
+      <div style="display:flex;gap:8px"><a class="sm" href="shop/index.html" target="_blank">View shop</a><button class="sm" id="out">Log out</button></div></div></div>
+      <div class="wrap pane" id="pane"></div>`;
+    $$('.tabs button').forEach(b => { b.classList.toggle('on', b.dataset.t === tab); b.onclick = () => { tab = b.dataset.t; shell(); }; });
+    $('#out').onclick = () => { sessionStorage.removeItem('swr-admin'); login(); };
+    ({ orders, products, settings })[tab]();
+  }
+
+  /* ---------- orders ---------- */
+  function orders() {
+    const all = SWR.orders(), today = new Date().toDateString();
+    const list = all.filter(o => filter === 'all' || o.status === filter);
+    const rev = all.filter(o => o.status !== 'cancelled').reduce((a, o) => a + o.total, 0);
+    $('#pane').innerHTML = `<div class="phd"><h2>Orders</h2><button class="sm" id="demoO">+ Add a demo order</button></div>
+      <div class="kpi"><div><b>${all.filter(o => new Date(o.at).toDateString() === today).length}</b><span class="mono">Today</span></div><div><b>${all.filter(o => o.status === 'new').length}</b><span class="mono">To confirm</span></div>
+      <div><b>${all.filter(o => o.status === 'out').length}</b><span class="mono">On the road</span></div><div><b>${SWR.money(rev)}</b><span class="mono">Total sales</span></div></div>
+      <div class="flt">${[['all', 'All']].concat(STAT).map(s => `<button data-f="${s[0]}" class="${filter === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>
+      <div id="olist">${list.length ? list.map(oCard).join('') : `<div class="empty"><b>No orders here</b>Orders from the checkout show up here.</div>`}</div>`;
+    $$('.flt button').forEach(b => b.onclick = () => { filter = b.dataset.f; orders(); });
+    $$('[data-st]').forEach(s => s.onchange = () => { const a = SWR.orders(), o = a.find(x => x.no === s.dataset.st); o.status = s.value; SWR.saveOrders(a); toast(`${o.no}: ${s.selectedOptions[0].text}`); shell(); });
+    $$('[data-del]').forEach(b => b.onclick = () => twice(b, 'Tap again', () => { const a = SWR.orders().filter(x => x.no !== b.dataset.del); SWR.saveOrders(a); toast('Order removed'); shell(); }));
+    $('#demoO').onclick = () => {
+      const ps = SWR.products(), p1 = ps[0], p2 = ps[1];
+      const items = [{ id: p1.id, name: p1.name, color: p1.colors[0].name, size: p1.sizes[3], qty: 1, price: p1.price }, { id: p2.id, name: p2.name, color: p2.colors[1].name, size: 'L', qty: 1, price: p2.price }];
+      const sub = items.reduce((a, i) => a + i.price * i.qty, 0), fee = SWR.settings().fees.outside;
+      SWR.placeOrder({ no: 'SWR-' + String(Date.now()).slice(-5), at: new Date().toISOString(), status: 'new', customer: { name: 'Ali H.', phone: '71 000 000', area: 'Mount Lebanon', address: 'Aley, main road, near the pharmacy', note: '' }, pay: 'Cash on delivery', items, subtotal: sub, fee, total: sub + fee });
+      toast('Demo order added'); shell();
+    };
+  }
+  function oCard(o) {
+    const d = new Date(o.at), phone = o.customer.phone.replace(/\D/g, ''), intl = phone.startsWith('961') ? phone : '961' + phone.replace(/^0/, '');
+    const msg = `Hi ${o.customer.name}, this is SWR about your order ${o.no} (${SWR.money(o.total)}).`;
+    return `<div class="ord"><div class="h"><div><b>${o.no}</b> <span class="mono" style="color:var(--dim);margin-left:8px">${d.toLocaleDateString()} · ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span></div><span class="st ${o.status}">${(STAT.find(s => s[0] === o.status) || [, o.status])[1]}</span></div>
+      <div class="who"><b style="color:var(--ink)">${esc(o.customer.name)}</b> · ${esc(o.customer.phone)}<br>${esc(o.customer.area)}, ${esc(o.customer.address)}${o.customer.note ? `<br>Note: ${esc(o.customer.note)}` : ''}<br>${esc(o.pay)}</div>
+      <ul>${o.items.map(i => `<li><span>${esc(i.name)} · ${esc(i.color)} · <b>${esc(i.size)}</b> ×${i.qty}</span><span>${SWR.money(i.price * i.qty)}</span></li>`).join('')}
+        <li style="color:var(--mute)"><span>Delivery</span><span>${o.fee ? SWR.money(o.fee) : 'Free'}</span></li><li><b>Total</b><b>${SWR.money(o.total)}</b></li></ul>
+      <div class="f"><select class="sm" data-st="${o.no}" aria-label="Status">${STAT.map(s => `<option value="${s[0]}" ${s[0] === o.status ? 'selected' : ''}>${s[1]}</option>`).join('')}</select>
+        <div style="display:flex;gap:8px"><a class="sm cr" href="https://wa.me/${intl}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp customer</a><button class="sm bad" data-del="${o.no}">Delete</button></div></div></div>`;
+  }
+
+  /* ---------- products ---------- */
+  let list = null;
+  const save = (msg) => { SWR.saveProducts(list); if (msg) toast(msg); };
+  function products() {
+    list = SWR.products();
+    $('#pane').innerHTML = `<div class="phd"><h2>Products <span class="mono" style="color:var(--dim);margin-left:8px">${list.length}</span></h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm cr" id="addP">+ New product</button><button class="sm" id="resetP">Reset to defaults</button></div></div>
+      <p class="note" style="margin-bottom:16px">Change prices right in the list. Tap “Edit” for colours, photos, sizes and sold-out sizes. Changes save by themselves.</p>
+      <div id="plist">${list.map(pRow).join('')}</div>`;
+    $('#addP').onclick = () => {
+      const id = 'new-' + Date.now().toString(36);
+      list.unshift({ id, name: 'New product', ar: '', cat: 'tops', art: 'tee', price: 25, sizeType: 'tops', sizes: SWR.SIZES.tops.slice(), soldOut: [], hidden: true, desc: '', details: [], colors: [{ name: 'Black', hex: '#151515', imgs: [] }] });
+      openId = id; save('Product added (hidden until you show it)'); products();
+    };
+    $('#resetP').onclick = e => twice(e.currentTarget, 'Tap again to reset', () => { SWR.resetProducts(); products(); toast('Products reset'); });
+    bindRows();
+  }
+  // in-page confirm: the first tap arms the button, the second one does it
+  function twice(btn, label, fn) { if (btn.dataset.arm) { fn(); return; } const old = btn.textContent; btn.dataset.arm = 1; btn.textContent = label; setTimeout(() => { btn.textContent = old; delete btn.dataset.arm; }, 3000); }
+  function pRow(p) {
+    const img = (p.colors[0] && p.colors[0].imgs[0]) || '';
+    return `<div class="prow ${p.hidden ? 'off' : ''} ${openId === p.id ? 'open' : ''}" data-id="${p.id}">
+      <div class="r">${img ? `<img src="${img}" alt="">` : `<span class="aph">${UI.art(p.art, (p.colors[0] || {}).hex || '#888')}</span>`}
+        <div class="n"><b>${esc(p.name)}</b><span>${esc((SWR.CATS.find(c => c.id === p.cat) || {}).name || '')} · ${p.colors.length} colour${p.colors.length > 1 ? 's' : ''}${p.soldOut.length ? ` · <span style="color:var(--bad)">${p.soldOut.length} size${p.soldOut.length > 1 ? 's' : ''} sold out</span>` : ''}</span></div>
+        <input class="inp" type="number" min="0" step="0.5" value="${p.price}" data-price aria-label="Price in dollars">
+        <div class="act" style="display:flex;gap:8px;align-items:center"><button class="tg2" data-vis><span class="sw-t ${p.hidden ? '' : 'on'}"></span><span>${p.hidden ? 'Hidden' : 'Live'}</span></button><button class="sm" data-edit>${openId === p.id ? 'Close' : 'Edit'}</button></div></div>
+      <div class="ed">
+        <div class="g3"><div class="fld"><label>Name</label><input class="inp" data-f="name" value="${esc(p.name)}"></div>
+          <div class="fld"><label>Category</label><select class="inp" data-f="cat">${SWR.CATS.map(c => `<option value="${c.id}" ${c.id === p.cat ? 'selected' : ''}>${c.name}</option>`).join('')}</select></div>
+          <div class="fld"><label>Label (optional)</label><input class="inp" data-f="tag" value="${esc(p.tag || '')}" placeholder="New, Best seller…"></div></div>
+        <div class="g3"><div class="fld"><label>Old price (optional)</label><input class="inp" type="number" data-f="old" value="${p.old || ''}"></div>
+          <div class="fld"><label>Size type</label><select class="inp" data-f="sizeType"><option value="tops" ${p.sizeType === 'tops' ? 'selected' : ''}>S – XXL</option><option value="bottoms" ${p.sizeType === 'bottoms' ? 'selected' : ''}>Waist 28 – 38</option><option value="shoes" ${p.sizeType === 'shoes' ? 'selected' : ''}>Shoes 40 – 45</option></select></div>
+          <div class="fld"><label>Drawing (until photos)</label><select class="inp" data-f="art">${['tee','knit','polo','hoodie','jacket','puffer','set','pants','jeans','cargo','shoe'].map(a => `<option ${a === p.art ? 'selected' : ''}>${a}</option>`).join('')}</select></div></div>
+        <div class="g3"><div class="fld"><label>Name in Arabic</label><input class="inp" data-f="ar" dir="rtl" value="${esc(p.ar || '')}"></div><div class="fld" style="grid-column:span 2"><label>Description in Arabic</label><input class="inp" data-f="desc_ar" dir="rtl" value="${esc(p.desc_ar || '')}"></div></div>
+        <div class="fld"><label>Description</label><textarea class="inp" rows="2" data-f="desc">${esc(p.desc)}</textarea></div>
+        <div class="fld"><label>Details (one per line)</label><textarea class="inp" rows="3" data-f="details">${esc(p.details.join('\n'))}</textarea></div>
+        <div class="fld"><label>Sizes · tap a size to mark it sold out</label><div class="szs">${p.sizes.map(s => `<button class="${p.soldOut.includes(s) ? 'out' : ''}" data-sz="${s}">${s}</button>`).join('')}</div></div>
+        <div class="fld"><label>Colours and photos</label><div style="display:grid;gap:8px">${p.colors.map((c, k) => `<div class="colrow" data-c="${k}"><input type="color" value="${c.hex}" data-ch aria-label="Colour"><input class="inp" value="${esc(c.name)}" data-cn aria-label="Colour name"><input class="inp" dir="rtl" value="${esc(c.ar || '')}" data-ca aria-label="Colour name in Arabic" placeholder="بالعربي"><button class="sm bad" data-cdel ${p.colors.length < 2 ? 'disabled' : ''}>Remove</button>
+          <div class="imgs">${c.imgs.map((src, j) => `<div class="im"><img src="${src}" alt=""><button data-idel="${j}" aria-label="Remove photo">×</button></div>`).join('')}<label title="Add photo">+<input type="file" accept="image/*" data-iadd hidden></label></div></div>`).join('')}</div>
+          <button class="sm" data-cadd style="justify-self:start;margin-top:4px">+ Add colour</button></div>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><a class="sm" href="product/index.html?id=${p.id}" target="_blank">Preview</a><button class="sm bad" data-pdel>Delete product</button></div>
+      </div></div>`;
+  }
+  function bindRows() {
+    $$('.prow').forEach(row => {
+      const p = list.find(x => x.id === row.dataset.id), re = () => { save(); products(); };
+      $('[data-price]', row).onchange = e => { p.price = Math.max(0, +e.target.value || 0); save('Price saved'); };
+      $('[data-vis]', row).onclick = () => { p.hidden = !p.hidden; save(p.hidden ? 'Hidden from the shop' : 'Live in the shop'); products(); };
+      $('[data-edit]', row).onclick = () => { openId = openId === p.id ? null : p.id; products(); };
+      $$('[data-f]', row).forEach(f => f.onchange = () => {
+        const k = f.dataset.f; let v = f.value;
+        if (k === 'details') v = v.split('\n').map(s => s.trim()).filter(Boolean);
+        if (k === 'old') v = +v || undefined;
+        if (k === 'tag') v = v.trim() || undefined;
+        p[k] = v;
+        if (k === 'sizeType') { p.sizes = SWR.SIZES[v].slice(); p.soldOut = []; return re(); }
+        save('Saved'); if (k === 'name' || k === 'cat') products();
+      });
+      $$('[data-sz]', row).forEach(b => b.onclick = () => { const s = b.dataset.sz; p.soldOut = p.soldOut.includes(s) ? p.soldOut.filter(x => x !== s) : p.soldOut.concat(s); save(p.soldOut.includes(s) ? `${s} marked sold out` : `${s} back in stock`); products(); });
+      $$('.colrow', row).forEach(cr => {
+        const c = p.colors[+cr.dataset.c];
+        $('[data-ch]', cr).onchange = e => { c.hex = e.target.value; save('Saved'); };
+        $('[data-cn]', cr).onchange = e => { c.name = e.target.value.trim() || c.name; save('Saved'); };
+        $('[data-ca]', cr).onchange = e => { c.ar = e.target.value.trim(); save('Saved'); };
+        $('[data-cdel]', cr).onclick = () => { p.colors.splice(+cr.dataset.c, 1); re(); };
+        $$('[data-idel]', cr).forEach(b => b.onclick = () => { c.imgs.splice(+b.dataset.idel, 1); re(); });
+        $('[data-iadd]', cr).onchange = e => { const f = e.target.files[0]; if (!f) return; shrink(f, url => { c.imgs.push(url); try { save('Photo added'); } catch (er) { toast('Photo too big for the demo'); } products(); }); };
+      });
+      $('[data-cadd]', row).onclick = () => { p.colors.push({ name: 'New colour', hex: '#888888', imgs: [] }); re(); };
+      $('[data-pdel]', row).onclick = e => twice(e.currentTarget, 'Tap again to delete', () => { list = list.filter(x => x !== p); openId = null; save('Product deleted'); products(); });
+    });
+  }
+  function shrink(file, cb) {   // resize uploads so they fit in the demo storage
+    const img = new Image(), r = new FileReader();
+    r.onload = () => { img.onload = () => { const w = 640, h = Math.round(img.height * w / img.width), c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h); cb(c.toDataURL('image/jpeg', .78)); }; img.src = r.result; };
+    r.readAsDataURL(file);
+  }
+
+  /* ---------- settings ---------- */
+  function settings() {
+    const s = SWR.settings();
+    $('#pane').innerHTML = `<div class="phd"><h2>Settings</h2></div><div class="set">
+      <div class="fld"><label>WhatsApp number (orders go here)</label><input class="inp" id="sW" value="${esc(s.wa)}" placeholder="96176635359"><span class="note">Country code + number, no spaces or +.</span></div>
+      <div class="fld"><label>Phone shown on the site</label><input class="inp" id="sP" value="${esc(s.phone)}"></div>
+      <div class="g3"><div class="fld"><label>Delivery in Beirut ($)</label><input class="inp" type="number" id="sB" value="${s.fees.beirut}"></div>
+        <div class="fld"><label>Delivery outside Beirut ($)</label><input class="inp" type="number" id="sO" value="${s.fees.outside}"></div>
+        <div class="fld"><label>Free delivery over ($, 0 = never)</label><input class="inp" type="number" id="sF" value="${s.freeOver}"></div></div>
+      <div class="fld"><label>Announcement bar (use · between messages)</label><input class="inp" id="sA" value="${esc(s.announce)}"></div>
+      <div class="fld"><label>Announcement bar in Arabic</label><input class="inp" id="sAr" dir="rtl" value="${esc(s.announce_ar || '')}"></div>
+      <button class="btn cr" id="sSave" style="justify-self:start">Save settings</button>
+      <p class="note">Demo: everything is saved in this browser only. On the live site, products and orders would be saved online so every phone sees the same thing.</p>
+      <button class="sm bad" id="wipe" style="justify-self:start">Delete all orders</button></div>`;
+    $('#sSave').onclick = () => {
+      SWR.saveSettings({ wa: $('#sW').value.replace(/\D/g, ''), phone: $('#sP').value.trim(), fees: { beirut: +$('#sB').value || 0, outside: +$('#sO').value || 0 }, freeOver: +$('#sF').value || 0, announce: $('#sA').value.trim(), announce_ar: $('#sAr').value.trim() });
+      toast('Settings saved');
+    };
+    $('#wipe').onclick = e => twice(e.currentTarget, 'Tap again to delete all', () => { SWR.saveOrders([]); toast('Orders deleted'); shell(); });
+  }
+
+  sessionStorage.getItem('swr-admin') ? shell() : login();
+})();
+</script>
+</body>
+</html>
